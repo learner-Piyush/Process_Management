@@ -1,0 +1,36 @@
+
+name: OS Lab - Process Management
+
+on:
+  workflow_dispatch:
+    inputs:
+      program:
+        description: "Select C program"
+        required: true
+        type: choice
+        options:
+          - q6
+          - q7
+          - q8
+          - q9
+          - q10
+          - q11
+          - q12
+          - q13
+          - q14
+
+jobs:
+  run-program:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compile C program
+        run: |
+          gcc "${{ inputs.program }}.c" -o program
+
+      - name: Execute C program
+        run: |
+          ./program
