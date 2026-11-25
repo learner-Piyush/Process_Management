@@ -9,6 +9,12 @@
 
 ---
 
+## Course information
+
+- **Subject:** Operating Systems Laboratory
+- **Subject Code:** `PCC-DS-591`
+- **Institute:** Haldia Institute of Technology
+
 ## About
 
 This repository contains C programs demonstrating fundamental operating-system process concepts, with a focus on process identification and process creation using the `fork()` system call.
