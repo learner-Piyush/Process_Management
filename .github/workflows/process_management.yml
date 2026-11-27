@@ -1,23 +1,22 @@
-
 name: OS Lab - Process Management
 
 on:
   workflow_dispatch:
     inputs:
-      program:
-        description: "Select C program"
+      assignment:
+        description: "Select the assignment folder"
         required: true
         type: choice
         options:
-          - q6
-          - q7
-          - q8
-          - q9
-          - q10
-          - q11
-          - q12
-          - q13
-          - q14
+          - Assignment_7
+          - Assignment_8
+          - Assignment_9
+
+      program:
+        description: "Enter the C program name without .c (for example, q6)"
+        required: true
+        type: string
+        default: q6
 
 jobs:
   run-program:
@@ -27,10 +26,32 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Compile C program
+      - name: Validate selection and compile
+        env:
+          ASSIGNMENT: ${{ inputs.assignment }}
+          PROGRAM: ${{ inputs.program }}
         run: |
-          gcc "${{ inputs.program }}.c" -o program
+          case "$ASSIGNMENT" in
+            Assignment_7|Assignment_8|Assignment_9) ;;
+            *)
+              echo "Invalid assignment folder."
+              exit 1
+              ;;
+          esac
+
+          if [[ ! "$PROGRAM" =~ ^q[0-9]+$ ]]; then
+            echo "Program must use the format q followed by a question number (for example, q6)."
+            exit 1
+          fi
+
+          SOURCE="$ASSIGNMENT/$PROGRAM.c"
+
+          if [[ ! -f "$SOURCE" ]]; then
+            echo "Source file not found: $SOURCE"
+            exit 1
+          fi
+
+          gcc "$SOURCE" -o program
 
       - name: Execute C program
-        run: |
-          ./program
+        run: ./program
