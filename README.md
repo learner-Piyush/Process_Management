@@ -19,21 +19,30 @@
 
 This repository contains C programs demonstrating fundamental operating-system process concepts, with a focus on process identification and process creation using the `fork()` system call.
 
-The programs cover process IDs, parent process IDs, parent-child relationships, multiple process creation, and process synchronization using `wait()` and `sleep()`.
+Programs are organized assignment-wise. Each assignment has its own folder (for example, `Assignment_7`, `Assignment_8`, and `Assignment_9`) so that upcoming laboratory work can be added without mixing files from different assignments.
 
-## Programs
+## Assignments
+
+### Assignment 7 — Process Management
 
 | Program | Topic |
 |---|---|
-| [q6.c](q6.c) | Display the current process ID using `getpid()` |
-| [q7.c](q7.c) | Display the parent process ID using `getppid()` |
-| [q8.c](q8.c) | Create a child process using `fork()` |
-| [q9.c](q9.c) | Display the PIDs of the parent and child processes |
-| [q10.c](q10.c) | Use `fork()` consecutively to create multiple processes |
-| [q11.c](q11.c) | Identify parent and child execution using the return value of `fork()` |
-| [q12.c](q12.c) | Display the current PID and its parent PID |
-| [q13.c](q13.c) | Display process IDs while using `sleep()` and wait for child termination |
-| [q14.c](q14.c) | Create two child processes and display their process IDs and parent ID |
+| [q6.c](Assignment_7/q6.c) | Display the current process ID using `getpid()` |
+| [q7.c](Assignment_7/q7.c) | Display the parent process ID using `getppid()` |
+| [q8.c](Assignment_7/q8.c) | Create a child process using `fork()` |
+| [q9.c](Assignment_7/q9.c) | Display the PIDs of the parent and child processes |
+| [q10.c](Assignment_7/q10.c) | Use `fork()` consecutively to create multiple processes |
+| [q11.c](Assignment_7/q11.c) | Identify parent and child execution using the return value of `fork()` |
+| [q12.c](Assignment_7/q12.c) | Display the current PID and its parent PID |
+| [q13.c](Assignment_7/q13.c) | Display process IDs while using `sleep()` and wait for child termination |
+| [q14.c](Assignment_7/q14.c) | Create two child processes and display their process IDs and parent ID |
+
+### Upcoming assignments
+
+- `Assignment_8/` — reserved for Assignment 8 programs.
+- `Assignment_9/` — reserved for Assignment 9 programs.
+
+Add each new assignment's source files to its corresponding folder and extend the assignment table above with the question numbers and descriptions.
 
 ## Requirements
 
@@ -48,7 +57,7 @@ sudo apt update
 sudo apt install build-essential
 ```
 
-## Compile and run
+## Compile and run locally
 
 Clone the repository:
 
@@ -57,31 +66,32 @@ git clone https://github.com/learner-Piyush/Process_Management.git
 cd Process_Management
 ```
 
-Compile an individual program and run it:
+Compile and execute a program from Assignment 7:
 
 ```bash
-gcc q6.c -o q6
+gcc Assignment_7/q6.c -o q6
 ./q6
 ```
 
-For another program, replace `q6.c` and `q6` with the required filename and executable name. For example:
+For another question, change the source path and executable name. For example:
 
 ```bash
-gcc q14.c -o q14
+gcc Assignment_7/q14.c -o q14
 ./q14
 ```
 
 ## Run using GitHub Actions
 
-A manually triggered GitHub Actions workflow is included.
+The repository includes a manually triggered workflow.
 
 1. Open the repository's **Actions** tab.
 2. Select **OS Lab - Process Management**.
 3. Click **Run workflow**.
-4. Select a program (`q6` to `q14`).
-5. Start the workflow and open its run to view the output.
+4. Select the assignment folder (such as `Assignment_7`).
+5. Enter the program name without the `.c` extension (such as `q6`).
+6. Start the workflow and open its run to view the output.
 
-The workflow checks out the repository, compiles the selected `.c` file with GCC, and executes the resulting program on an Ubuntu runner.
+The workflow compiles the selected source file with GCC and executes it on an Ubuntu runner. The assignment selector and program-name input are designed to support future assignment folders and question files.
 
 ## Key system calls and functions
 
@@ -98,24 +108,28 @@ The workflow checks out the repository, compiles the selected `.c` file with GCC
 - Process IDs are assigned by the operating system and will vary between executions.
 - The order of output from parent and child processes is not guaranteed; it depends on process scheduling.
 - Consecutive calls to `fork()` can create multiple processes.
-- The compiled executables are platform-specific; compile the source files in your own Linux environment when needed.
+- Compiled executables are platform-specific; compile the source files in your own Linux environment when needed.
 
 ## Repository structure
 
 ```text
 Process_Management/
-├── q6.c
-├── q7.c
-├── q8.c
-├── q9.c
-├── q10.c
-├── q11.c
-├── q12.c
-├── q13.c
-├── q14.c
-└── .github/
-    └── workflows/
-        └── process_management.yml
+├── Assignment_7/
+│   ├── q6.c
+│   ├── q7.c
+│   ├── q8.c
+│   ├── q9.c
+│   ├── q10.c
+│   ├── q11.c
+│   ├── q12.c
+│   ├── q13.c
+│   └── q14.c
+├── Assignment_8/              # upcoming
+├── Assignment_9/              # upcoming
+├── .github/
+│   └── workflows/
+│       └── process_management.yml
+└── README.md
 ```
 
 ## Institution
