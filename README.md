@@ -82,16 +82,20 @@ gcc Assignment_7/q14.c -o q14
 
 ## Run using GitHub Actions
 
-The repository includes a manually triggered workflow.
+Each assignment has its own GitHub Actions workflow, following the same structure as the Shell Programming repository.
+
+### Assignment 7
 
 1. Open the repository's **Actions** tab.
-2. Select **OS Lab - Process Management**.
+2. Select **OS Lab - Assignment 7**.
 3. Click **Run workflow**.
-4. Select the assignment folder (such as `Assignment_7`).
-5. Enter the program name without the `.c` extension (such as `q6`).
-6. Start the workflow and open its run to view the output.
+4. Choose a C source file (`q6.c` to `q14.c`).
+5. Click **Run workflow** to compile and execute the selected program.
+6. Open the workflow run to view the output in the logs.
 
-The workflow compiles the selected source file with GCC and executes it on an Ubuntu runner. The assignment selector and program-name input are designed to support future assignment folders and question files.
+The workflow compiles the selected file from `Assignment_7/` using GCC and executes it on an Ubuntu runner.
+
+When Assignments 8 and 9 are added, create separate workflows named `assignment8.yml` and `assignment9.yml`, each with its own program dropdown and assignment-specific source paths.
 
 ## Key system calls and functions
 
