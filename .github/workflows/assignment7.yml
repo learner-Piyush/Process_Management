@@ -1,0 +1,34 @@
+name: OS Lab - Assignment 7
+
+on:
+  workflow_dispatch:
+    inputs:
+      program:
+        description: "Select the C program to compile and run"
+        required: true
+        type: choice
+        options:
+          - q6.c
+          - q7.c
+          - q8.c
+          - q9.c
+          - q10.c
+          - q11.c
+          - q12.c
+          - q13.c
+          - q14.c
+
+jobs:
+  run-program:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compile and run selected program
+        env:
+          PROGRAM: ${{ inputs.program }}
+        run: |
+          gcc "Assignment_7/$PROGRAM" -o program
+          ./program
