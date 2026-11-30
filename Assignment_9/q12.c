@@ -55,7 +55,10 @@ int main(void) {
     close(pipefd[0]);
     const char *messages[] = {"Hello from parent", "Second message from parent"};
     for (int i = 0; i < 2; i++) {
-        if (dprintf(pipefd[1], "%s\n", messages[i]) < 0) {
+        char line[128];
+        int length = snprintf(line, sizeof(line), "%s\n", messages[i]);
+        if (length < 0 || (size_t)length >= sizeof(line) ||
+            write(pipefd[1], line, (size_t)length) != length) {
             perror("write");
             close(pipefd[1]);
             waitpid(pid, NULL, 0);
