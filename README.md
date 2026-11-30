@@ -14,7 +14,7 @@
 - **Institute:** Haldia Institute of Technology
 
 ## About
-This repository contains C programs demonstrating operating-system concepts, including process identification, process creation, System V semaphore operations, and CPU scheduling. Programs are organized assignment-wise, with a separate GitHub Actions workflow for each assignment.
+This repository contains C programs demonstrating operating-system concepts, including process identification, process creation, semaphores, CPU scheduling, file system calls, and inter-process communication using pipes. Programs are organized assignment-wise, with a separate GitHub Actions workflow for each assignment.
 
 ## Assignments
 
@@ -41,12 +41,22 @@ This repository contains C programs demonstrating operating-system concepts, inc
 | [q11.c](Assignment_8/q11.c) | Reset all semaphore values to zero using `SETALL` |
 | [q12.c](Assignment_8/q12.c) | Simulate FCFS CPU scheduling and calculate waiting and turnaround times |
 
-**Q7 interpretation:** The wording “how many sub semaphores can be created under a semaphore” is interpreted as the number of individual semaphores created in one System V semaphore set. The program asks for that count, creates the set, reports the count, and removes the set.
+**Assignment 8 Q7 interpretation:** The wording “how many sub semaphores can be created under a semaphore” is interpreted as the number of individual semaphores created in one System V semaphore set.
+
+### Assignment 9 — CPU Scheduling, File System Calls and Pipes
+| Program | Topic |
+|---|---|
+| [q7.c](Assignment_9/q7.c) | Non-preemptive SJF scheduling (all arrival times assumed to be zero) |
+| [q8.c](Assignment_9/q8.c) | Create a new file using `open()` |
+| [q9.c](Assignment_9/q9.c) | Open an existing file using `open()` |
+| [q10.c](Assignment_9/q10.c) | Write to a file using `write()` |
+| [q11.c](Assignment_9/q11.c) | Read a file using `read()` |
+| [q12.c](Assignment_9/q12.c) | Send two messages from parent to child through a pipe |
 
 ## Requirements
 - Linux environment (Ubuntu or Ubuntu on WSL recommended)
 - GCC compiler
-- Basic knowledge of C and System V IPC
+- Basic knowledge of C and POSIX system calls
 
 Install GCC on Ubuntu if needed:
 ```bash
@@ -58,11 +68,9 @@ sudo apt install build-essential
 ```bash
 git clone https://github.com/learner-Piyush/Process_Management.git
 cd Process_Management
-gcc Assignment_8/q12.c -o q12
-./q12
+gcc -Wall -Wextra -std=c11 Assignment_9/q7.c -o q7
+./q7
 ```
-
-The semaphore examples create private IPC objects for demonstration and remove them before exiting.
 
 ## Run using GitHub Actions
 Each assignment has its own manually triggered workflow.
@@ -70,32 +78,35 @@ Each assignment has its own manually triggered workflow.
 ### Assignment 7
 1. Open the repository's **Actions** tab.
 2. Select **OS Lab - Assignment 7**.
-3. Click **Run workflow**, choose a C source file (`q6.c`–`q14.c`), and run it.
+3. Choose a source file (`q6.c`–`q14.c`) and run it.
 
 ### Assignment 8
-1. Open the repository's **Actions** tab.
-2. Select **OS Lab - Assignment 8 (Process Management)**.
-3. Click **Run workflow** and choose `q7.c`–`q12.c`.
-4. Enter input in `input_data`. Put multiple values on separate lines. Q9 requires no input.
-5. Run the workflow and inspect the compile and execution logs.
+1. Select **OS Lab - Assignment 8 (Process Management)**.
+2. Choose a source file (`q7.c`–`q12.c`), provide input in `input_data` where required, and run it.
+
+### Assignment 9
+1. Select **OS Lab - Assignment 9 (Process Management)**.
+2. Choose `q7.c`–`q12.c`.
+3. Enter input values in `input_data` when required. For SJF, enter the process count followed by each burst time on a separate line. The file-operation examples use `README.md` or create their own demonstration file. The pipe program sends two built-in messages from parent to child.
+4. Run the workflow and inspect the compile and execution logs.
 
 ## Key functions and concepts
 | Function / concept | Purpose |
 |---|---|
-| `getpid()` | Returns the process ID of the calling process |
-| `getppid()` | Returns the parent process ID |
-| `fork()` | Creates a child process |
-| `wait()` | Waits for a child process |
-| `semget()` | Creates or obtains a System V semaphore set |
-| `semctl()` | Performs control operations on a semaphore set |
-| `GETVAL`, `SETVAL` | Read or set one semaphore value |
-| `GETALL`, `SETALL` | Read or set all semaphore values |
-| FCFS | Executes processes in arrival order |
+| `getpid()` / `getppid()` | Retrieve process identifiers |
+| `fork()` / `wait()` | Create and synchronize processes |
+| `semget()` / `semctl()` | Create and control System V semaphore sets |
+| `open()` | Open or create a file |
+| `read()` / `write()` | Read from and write to file descriptors |
+| `pipe()` | Create a unidirectional communication channel |
+| `SJF` | Select the available process with the shortest burst time |
+| `FCFS` | Execute processes in arrival order |
 
 ## Important notes
 - Process IDs vary between executions, and parent/child output order is not guaranteed.
-- Semaphore examples use private IPC objects and remove them after use.
-- FCFS assumes processes arrive in the order entered and have no arrival-time differences.
+- Assignment 8 semaphore examples use private IPC objects and remove them after use.
+- Assignment 9 SJF is non-preemptive and assumes all processes arrive at time zero.
+- The pipe example demonstrates parent-to-child communication using one pipe.
 - Compiled executables are platform-specific; compile source files in Linux when needed.
 
 ## Repository structure
@@ -104,16 +115,18 @@ Process_Management/
 ├── Assignment_7/
 │   └── q6.c ... q14.c
 ├── Assignment_8/
+│   └── q7.c ... q12.c
+├── Assignment_9/
 │   ├── q7.c
 │   ├── q8.c
 │   ├── q9.c
 │   ├── q10.c
 │   ├── q11.c
 │   └── q12.c
-├── Assignment_9/
 ├── .github/workflows/
 │   ├── assignment7.yml
-│   └── assignment8.yml
+│   ├── assignment8.yml
+│   └── assignment9.yml
 └── README.md
 ```
 
