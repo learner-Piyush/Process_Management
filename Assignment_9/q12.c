@@ -1,15 +1,27 @@
-// Parent sends two messages through a pipe; child reads both messages.
+// Parent sends two newline-delimited messages through a pipe; child reads both.
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
 #include <sys/types.h>
 #include <sys/wait.h>
 #include <unistd.h>
 
+static int read_message(int fd, char *buffer, size_t capacity) {
+    size_t used = 0;
+    while (used + 1 < capacity) {
+        char ch;
+        ssize_t count = read(fd, &ch, 1);
+        if (count == 0) return used == 0 ? 0 : (int)used;
+        if (count == -1) return -1;
+        if (ch == '\n') break;
+        buffer[used++] = ch;
+    }
+    buffer[used] = '\0';
+    return (int)used;
+}
+
 int main(void) {
     int pipefd[2];
     pid_t pid;
-    char buffer[128];
 
     if (pipe(pipefd) == -1) {
         perror("pipe");
@@ -25,27 +37,25 @@ int main(void) {
     }
 
     if (pid == 0) {
-        // Child: close the write end and read two separate messages.
         close(pipefd[1]);
+        char buffer[128];
         for (int i = 1; i <= 2; i++) {
-            ssize_t count = read(pipefd[0], buffer, sizeof(buffer) - 1);
+            int count = read_message(pipefd[0], buffer, sizeof(buffer));
             if (count <= 0) {
                 if (count == -1) perror("read");
                 break;
             }
-            buffer[count] = '\0';
             printf("Child received message %d: %s\n", i, buffer);
         }
         close(pipefd[0]);
+        fflush(stdout);
         _exit(EXIT_SUCCESS);
     }
 
-    // Parent: close the read end and send two messages.
     close(pipefd[0]);
     const char *messages[] = {"Hello from parent", "Second message from parent"};
     for (int i = 0; i < 2; i++) {
-        size_t length = strlen(messages[i]) + 1;
-        if (write(pipefd[1], messages[i], length) == -1) {
+        if (dprintf(pipefd[1], "%s\n", messages[i]) < 0) {
             perror("write");
             close(pipefd[1]);
             waitpid(pid, NULL, 0);
@@ -53,6 +63,9 @@ int main(void) {
         }
     }
     close(pipefd[1]);
-    waitpid(pid, NULL, 0);
+    if (waitpid(pid, NULL, 0) == -1) {
+        perror("waitpid");
+        return EXIT_FAILURE;
+    }
     return EXIT_SUCCESS;
 }
