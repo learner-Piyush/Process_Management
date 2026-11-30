@@ -1,0 +1,39 @@
+name: OS Lab - Assignment 9 (Process Management)
+
+on:
+  workflow_dispatch:
+    inputs:
+      program:
+        description: "Select the C program to compile and run"
+        required: true
+        type: choice
+        options:
+          - q7.c
+          - q8.c
+          - q9.c
+          - q10.c
+          - q11.c
+          - q12.c
+      input_data:
+        description: "Enter input values (one per line, if required)"
+        required: false
+        type: string
+        default: ""
+
+jobs:
+  compile-and-run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compile selected C program
+        run: gcc -Wall -Wextra -std=c11 "Assignment_9/$PROGRAM" -o program
+        env:
+          PROGRAM: ${{ inputs.program }}
+
+      - name: Run selected C program
+        env:
+          INPUT_DATA: ${{ inputs.input_data }}
+        run: |
+          printf '%s\n' "$INPUT_DATA" | ./program
