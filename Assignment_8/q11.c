@@ -1,5 +1,6 @@
 // Reset all values in a semaphore set to zero using SETALL.
 #include <stdio.h>
+#include <stdlib.h>
 #include <sys/ipc.h>
 #include <sys/sem.h>
 
