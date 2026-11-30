@@ -1,0 +1,44 @@
+name: OS Lab - Assignment 8 (Process Management)
+
+on:
+  workflow_dispatch:
+    inputs:
+      program:
+        description: "Select the C program"
+        required: true
+        type: choice
+        options:
+          - q7.c
+          - q8.c
+          - q9.c
+          - q10.c
+          - q11.c
+          - q12.c
+      input_data:
+        description: "Program input (use new lines for multiple values; q9 needs no input)"
+        required: false
+        type: string
+        default: ""
+
+jobs:
+  compile-and-run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compile selected C program
+        env:
+          PROGRAM: ${{ inputs.program }}
+        run: gcc -Wall -Wextra -std=c11 "Assignment_8/$PROGRAM" -o program
+
+      - name: Run selected C program
+        env:
+          PROGRAM: ${{ inputs.program }}
+          INPUT_DATA: ${{ inputs.input_data }}
+        run: |
+          if [ "$PROGRAM" = "q9.c" ]; then
+            ./program
+          else
+            printf '%b' "$INPUT_DATA" | ./program
+          fi
